@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/email-qa/schemas/campaign.schema.json",
+  "title": "Canonical campaign",
+  "type": "object",
+  "required": ["campaign", "message"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "0.1"},
+    "campaign": {
+      "type": "object",
+      "required": ["id", "name", "kind"],
+      "properties": {
+        "id": {"type": ["string", "integer"]},
+        "name": {"type": "string", "minLength": 1},
+        "kind": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": true
+    },
+    "message": {
+      "type": "object",
+      "properties": {
+        "subject": {"type": "string"},
+        "preheader": {"type": "string"},
+        "from_name": {"type": "string"},
+        "from_email": {"type": "string"},
+        "reply_to": {"type": "string"},
+        "html": {"type": "string"},
+        "plain_text": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "metadata": {"type": "object"}
+  },
+  "additionalProperties": true
+}

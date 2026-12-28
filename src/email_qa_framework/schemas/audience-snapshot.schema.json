@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/email-qa/schemas/audience-snapshot.schema.json",
+  "title": "Audience snapshot",
+  "type": "object",
+  "required": ["schema_version", "campaign_id", "observed_at", "source", "sendable_count", "inclusions", "suppressions"],
+  "properties": {
+    "schema_version": {"const": "0.2"},
+    "campaign_id": {"type": ["string", "integer"]},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "source": {"type": "string"},
+    "inclusion_count": {"type": "integer", "minimum": 0},
+    "suppression_count": {"type": "integer", "minimum": 0},
+    "ineligible_count": {"type": "integer", "minimum": 0},
+    "deduplicated_count": {"type": "integer", "minimum": 0},
+    "sendable_count": {"type": "integer", "minimum": 0},
+    "inclusions": {"type": "array", "items": {"$ref": "#/$defs/audienceReference"}},
+    "suppressions": {"type": "array", "items": {"$ref": "#/$defs/audienceReference"}},
+    "metadata": {"type": "object"}
+  },
+  "$defs": {
+    "audienceReference": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": {"type": ["string", "integer"]},
+        "name": {"type": "string"},
+        "count": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

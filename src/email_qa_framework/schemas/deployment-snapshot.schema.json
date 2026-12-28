@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/email-qa/schemas/deployment-snapshot.schema.json",
+  "title": "Deployment snapshot",
+  "type": "object",
+  "required": ["schema_version", "campaign_id", "observed_at", "source", "state"],
+  "properties": {
+    "schema_version": {"const": "0.2"},
+    "campaign_id": {"type": ["string", "integer"]},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "source": {"type": "string"},
+    "state": {"enum": ["draft", "scheduled", "sending", "completed", "cancelled", "unknown"]},
+    "scheduled_at": {"type": ["string", "null"], "format": "date-time"},
+    "started_at": {"type": ["string", "null"], "format": "date-time"},
+    "completed_at": {"type": ["string", "null"], "format": "date-time"},
+    "expected_count": {"type": "integer", "minimum": 0},
+    "sent_count": {"type": "integer", "minimum": 0},
+    "delivered_count": {"type": "integer", "minimum": 0},
+    "metadata": {"type": "object"}
+  },
+  "additionalProperties": true
+}

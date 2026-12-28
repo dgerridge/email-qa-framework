@@ -2,10 +2,9 @@
 
 [![Tests](https://github.com/dgerridge/email-qa-framework/actions/workflows/tests.yml/badge.svg)](https://github.com/dgerridge/email-qa-framework/actions/workflows/tests.yml)
 
-An open, configurable reference framework for pre-send marketing email quality assurance.
+An open, configurable reference framework for marketing email quality assurance across the campaign lifecycle.
 
-It combines deterministic checks, optional AI-assisted review, and human approval checkpoints in one portable workflow. The framework is intentionally independent of any particular company, email service provider (ESP), collaboration tool, or model vendor.
-
+It combines deterministic checks, optional AI-assisted review, and human approval checkpoints in one portable workflow.
 > **Portfolio status:** This repository is a working reference implementation built with synthetic campaign data. It demonstrates the product architecture and report experience; it is not a production sending system.
 
 ## What it demonstrates
@@ -16,6 +15,8 @@ It combines deterministic checks, optional AI-assisted review, and human approva
 - A consistent finding model: pass, fail, warning, or human review
 - A self-contained HTML report suitable for Slack, Teams, or a review portal
 - Explicit human approval boundaries—automation informs launch decisions but does not send email
+- A durable lifecycle model for preflight, approval, audience, deployment, and post-deployment observations
+- Versioned schemas, stage-aware rules, and an inspectable SQLite reference run store
 
 ## See it in action
 
@@ -23,10 +24,11 @@ It combines deterministic checks, optional AI-assisted review, and human approva
 
 *Example report generated from synthetic campaign data. [Open the interactive HTML report →](https://dgerridge.github.io/email-qa-framework/examples/reports/launch-blocked.html)*
 
-The repository includes two synthetic examples:
+The repository includes two pre-send QA examples and one campaign lifecycle (audience validation and post-deployment checks) example:
 
 - [Launch-blocked report](https://dgerridge.github.io/email-qa-framework/examples/reports/launch-blocked.html): missing tracking, placeholder copy, and other actionable findings
 - [Ready-for-review report](https://dgerridge.github.io/email-qa-framework/examples/reports/ready-for-review.html): deterministic checks pass, with final editorial confirmation still required
+- [Normal lifecycle report](examples/reports/lifecycle-normal.html): approval, audience, deployment, and post-deployment observations with normalized campaign metrics
 
 Generate them again locally:
 
@@ -46,11 +48,38 @@ PYTHONPATH=src python3 -m email_qa_framework.cli examples/data/synthetic-campaig
   --output examples/reports/launch-blocked.html
 ```
 
-Run the tests without third-party dependencies:
+Run the tests:
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests -v
+python3 -m pip install -e .
+python3 -m unittest discover -s tests -v
 ```
+
+## Lifecycle foundation
+
+Version 0.2 adds a read-only lifecycle workflow while preserving the original command. Start a durable run:
+
+```bash
+email-qa preflight examples/data/synthetic-campaign-ready.json \
+  --config config/example-company.json \
+  --db .email-qa/runs.sqlite3
+```
+
+Use the returned run ID to record approval and append synthetic lifecycle observations:
+
+```bash
+email-qa observe RUN_ID --stage approval \
+  --scenario examples/lifecycle/normal-send.json \
+  --config config/example-company.json \
+  --db .email-qa/runs.sqlite3
+
+email-qa observe RUN_ID --stage audience \
+  --scenario examples/lifecycle/normal-send.json \
+  --config config/example-company.json \
+  --db .email-qa/runs.sqlite3
+```
+
+The included normal, unexpected-audience-growth, and abnormal-deployment-volume scenarios demonstrate lifecycle behavior without ESP credentials or subscriber data. See [v0.2 lifecycle foundations](docs/v0.2-lifecycle-foundations.md).
 
 ## How it works
 
@@ -88,6 +117,12 @@ The reference implementation intentionally uses a small, inspectable subset:
 | Insecure HTTP links | Deterministic | Fail on `http://` destinations |
 | Image alt text | Deterministic | Warning when meaningful images omit `alt` |
 | Final content review | Human checkpoint | Always requires confirmation |
+| Final approval decision | Human checkpoint | Resolves final content review when approved or rejected |
+| Expected audience volume | Deterministic | Fail outside configured range |
+| Required suppressions | Deterministic | Fail when configured suppressions are absent |
+| Deployment confirmation | Deterministic | Record provider campaign state |
+| Deployment volume | Deterministic | Warn or fail on configured variance |
+| Metric availability | Deterministic | Record normalized post-deployment metrics |
 
 The design supports additional validators without changing the runner or report renderer.
 
@@ -97,7 +132,9 @@ The design supports additional validators without changing the runner or report 
 config/                  Example client policy pack
 docs/                    Product and technical narrative
 examples/data/           Synthetic canonical campaigns
+examples/lifecycle/      Synthetic lifecycle observations
 examples/reports/        Rendered report mockups
+src/.../schemas/         Versioned JSON Schemas
 src/email_qa_framework/  Reference implementation
 tests/                   Unit tests for the example checks
 ```
@@ -113,13 +150,15 @@ tests/                   Unit tests for the example checks
 
 ## Roadmap
 
-- JSON Schema validation for canonical campaigns and rule packs
-- Pluggable ESP adapters
+- Read-only Iterable or Braze lifecycle adapter
+- Background observation scheduling and alert delivery
+- Provider capability discovery and adapter contract tests
+- Normalized deliverability and engagement policies
 - Optional model-provider interface for editorial review
 - Brief comparison adapter for Notion and other work-management systems
 - Slack and Teams delivery adapters
-- Durable run history, rule-set versioning, and audit logs
 - Seed-profile rendering and third-party inbox rendering integrations
+- Separately authorized action adapters and guarded remediation
 
 ## Responsible use
 
