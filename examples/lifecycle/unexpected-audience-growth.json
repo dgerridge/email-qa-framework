@@ -1,0 +1,50 @@
+{
+  "approval": {
+    "schema_version": "0.2",
+    "campaign_id": "DEMO-1043",
+    "observed_at": "2026-12-27T12:30:00+00:00",
+    "source": "synthetic-lifecycle",
+    "decision": "approved",
+    "reviewer_role": "designated reviewer",
+    "note": "Copy, offer terms, audience, destinations, and rendering approved."
+  },
+  "audience": {
+    "schema_version": "0.2",
+    "campaign_id": "DEMO-1043",
+    "observed_at": "2026-12-27T13:00:00+00:00",
+    "source": "synthetic-lifecycle",
+    "inclusion_count": 145000,
+    "suppression_count": 3000,
+    "ineligible_count": 0,
+    "deduplicated_count": 0,
+    "sendable_count": 142000,
+    "inclusions": [
+      {"id": "all-contactable-users", "name": "All contactable users", "count": 145000}
+    ],
+    "suppressions": [
+      {"id": "global-unsubscribes", "name": "Global unsubscribes", "count": 3000}
+    ]
+  },
+  "deployment": {
+    "schema_version": "0.2",
+    "campaign_id": "DEMO-1043",
+    "observed_at": "2026-12-27T14:45:00+00:00",
+    "source": "synthetic-lifecycle",
+    "state": "scheduled",
+    "scheduled_at": "2026-12-27T15:00:00+00:00",
+    "expected_count": 100000,
+    "sent_count": 0,
+    "delivered_count": 0
+  },
+  "post_deployment": {
+    "schema_version": "0.2",
+    "campaign_id": "DEMO-1043",
+    "observed_at": "2026-12-27T15:00:00+00:00",
+    "source": "synthetic-lifecycle",
+    "window": {
+      "start": "2026-12-27T14:45:00+00:00",
+      "end": "2026-12-27T15:00:00+00:00"
+    },
+    "metrics": {}
+  }
+}

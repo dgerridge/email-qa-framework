@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from .checks import CHECKS
+from .registry import run_stage_checks
 
 
 STATUS_ORDER = {"fail": 0, "warning": 1, "human_review": 2, "pass": 3}
@@ -11,8 +11,7 @@ SEVERITY_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 
 def run_qa(payload: dict, config: dict) -> dict:
     campaign = payload.get("campaign", {})
-    message = payload.get("message", {})
-    findings = [check(message, config) for check in CHECKS]
+    findings = run_stage_checks("preflight", payload, config)
     findings.sort(key=lambda item: (STATUS_ORDER.get(item["status"], 9), SEVERITY_ORDER.get(item["severity"], 9)))
 
     counts = {status: sum(item["status"] == status for item in findings) for status in STATUS_ORDER}

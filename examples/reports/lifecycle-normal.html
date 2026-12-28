@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email QA lifecycle — Member welcome</title>
+  <style>
+    :root{--ink:#17212b;--muted:#667085;--line:#e4e7ec;--surface:#fff;--canvas:#f5f7fa;--accent:#5b46e8}
+    *{box-sizing:border-box} body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+    .page{max-width:960px;margin:0 auto;padding:56px 24px 80px} .eyebrow{color:var(--accent);font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+    h1{font-size:34px;line-height:1.15;margin:10px 0 8px;letter-spacing:-.03em} h2{font-size:20px;margin:36px 0 14px} .meta,.observation span,li span{color:var(--muted);font-size:13px}
+    .hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;margin:28px 0;box-shadow:0 8px 30px rgba(16,24,40,.05)}
+    .states{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px} .state{border:1px solid var(--line);border-radius:12px;padding:14px} .state strong{display:block;font-size:17px} .state span{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+    .verdict{display:inline-flex;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:750} .verdict-passed{background:#ecfdf3;color:#067647} .verdict-blocked,.verdict-error{background:#fee4e2;color:#b42318} .verdict-review_required{background:#eff8ff;color:#175cd3} .verdict-warning{background:#fffaeb;color:#b54708}
+    .observation,.finding{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:10px 0} .observation{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .finding-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap} .badge{font-size:12px;font-weight:750;border-radius:999px;padding:4px 9px} .severity{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em} code{font-size:12px;color:#475467;background:#f2f4f7;border-radius:5px;padding:3px 6px}
+    h3{font-size:17px;margin:13px 0 5px} .finding p{margin:5px 0;color:#475467} .recommendation{border-left:3px solid #b9afff;padding-left:12px;margin-top:14px!important} .evidence{color:#475467;font-size:13px;overflow-wrap:anywhere} .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0 4px} .metrics div{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:11px 12px} .metrics dt{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em} .metrics dd{font-size:17px;font-weight:700;margin:3px 0 0}
+    ol{padding-left:22px} li{padding:5px} li span{display:block} footer{margin-top:36px;color:var(--muted);font-size:12px}
+    @media(max-width:640px){.page{padding:32px 16px}h1{font-size:28px}.states{grid-template-columns:1fr}}
+  </style>
+</head>
+<body><main class="page">
+  <div class="eyebrow">Email QA lifecycle</div>
+  <h1>Member welcome</h1>
+  <div class="meta">Run run_e8d21de28125443290f4b76d292fdaab · Policy 2026.08 · Updated 2026-12-27T23:54:17.730268+00:00</div>
+  <section class="hero">
+    <span class="verdict verdict-passed">Passed</span>
+    <div class="states">
+      <div class="state"><strong>Post Deployment</strong><span>Lifecycle stage</span></div>
+      <div class="state"><strong>Completed</strong><span>Campaign state</span></div>
+      <div class="state"><strong>5</strong><span>Observations</span></div>
+    </div>
+  </section>
+  <h2>Observation timeline</h2>
+        <article class="observation">
+          <strong>Preflight</strong>
+          <span>2026-12-27T12:00:00+00:00</span>
+          <code>synthetic-file</code>
+        </article>
+        <article class="observation">
+          <strong>Approval</strong>
+          <span>2026-12-27T12:30:00+00:00</span>
+          <code>synthetic-lifecycle</code>
+        </article>
+        <article class="observation">
+          <strong>Audience</strong>
+          <span>2026-12-27T13:00:00+00:00</span>
+          <code>synthetic-lifecycle</code>
+        </article>
+        <article class="observation">
+          <strong>Deployment</strong>
+          <span>2026-12-27T15:20:00+00:00</span>
+          <code>synthetic-lifecycle</code>
+        </article>
+        <article class="observation">
+          <strong>Post Deployment</strong>
+          <span>2026-12-27T19:00:00+00:00</span>
+          <code>synthetic-lifecycle</code>
+        </article>
+  <h2>State transitions</h2><ol>
+        <li><strong>Preflight</strong>
+        · draft · review_required
+        <span>2026-12-27T23:54:09.280623+00:00</span></li>
+        <li><strong>Approval</strong>
+        · draft · passed
+        <span>2026-12-27T23:54:17.455274+00:00</span></li>
+        <li><strong>Audience</strong>
+        · draft · passed
+        <span>2026-12-27T23:54:17.550361+00:00</span></li>
+        <li><strong>Deployment</strong>
+        · completed · passed
+        <span>2026-12-27T23:54:17.637824+00:00</span></li>
+        <li><strong>Post Deployment</strong>
+        · completed · passed
+        <span>2026-12-27T23:54:17.730268+00:00</span></li></ol>
+  <h2>Finding history</h2>
+    <article class="finding">
+      <div class="finding-top">
+        <span class="badge" style="color:#067647;background:#ecfdf3">Pass</span>
+        <span class="severity">low</span>
+        <code>content.subject</code>
+      </div>
+      <h3>Subject line</h3>
+      <p>Subject is present and within the 60-character threshold.</p>
+      
+    </article>
+    <article class="finding">
+      <div class="finding-top">
+        <span class="badge" style="color:#067647;background:#ecfdf3">Pass</span>
+        <span class="severity">low</span>
+        <code>content.preheader</code>
+      </div>
+      <h3>Preheader</h3>
+      <p>A preheader is present.</p>
+      
+    </article>
+    <article class="finding">
+      <div class="finding-top">
+        <span class="badge" style="color:#067647;background:#ecfdf3">Pass</span>
+        <span class="severity">low</span>
+        <code>compliance.unsubscribe</code>
+      </div>
+      <h3>Unsubscribe mechanism</h3>
+      <p>A configured unsubscribe marker is present.</p>
+      
+    </article>
+    <article class="finding">
+      <div class="finding-top">
+        <span class="badge" style="color:#067647;background:#ecfdf3">Pass</span>
+        <span class="severity">low</span>
+        <code>content.placeholders</code>
+      </div>
+      <h3>Placeholder content</h3>
+      <p>No configured placeholder patterns were detected.</p>
+      
+    </article>
+    <article class="finding">
+      <div class="finding-top">
+        <span class="badge" style="color:#067647;background:#ecfdf3">Pass</span>
+        <span class="severity">low</span>
+        <code>tracking.required_parameters</code>
+      </div>
+      <h3>Required tracking parameters</h3>
+      <p>All in-scope destinations meet the configured tracking policy.</p>
+      
+    </article>
+    <article class="finding">
+      <div class="finding-top">
+        <span class="badge" style="color:#067647;background:#ecfdf3">Pass</span>
+        <span class="severity">low</span>
+        <code>links.https</code>
+      </div>
+      <h3>Secure links</h3>
+      <p>No insecure HTTP destinations were found.</p>
+      
+    </article>
+    <article class="finding">
+      <div class="finding-top">
+        <span class="badge" style="color:#067647;background:#ecfdf3">Pass</span>
+        <span class="severity">low</span>
+        <code>accessibility.image_alt</code>
+      </div>
+      <h3>Image alternative text</h3>
+      <p>All images include an alt attribute.</p>
+      
+    </article>
+    <article class="finding">
+      <div class="finding-top">
+        <span class="badge" style="color:#175cd3;background:#eff8ff">Human review</span>
+        <span class="severity">medium</span>
+        <code>approval.final_review</code>
+      </div>
+      <h3>Final content approval</h3>
+      <p>Confirm copy, offer terms, audience, destinations, and rendered appearance against the approved brief.</p>
+      
+    </article>
+    <article class="finding">
+      <div class="finding-top">
+        <span class="badge" style="color:#067647;background:#ecfdf3">Pass</span>
+        <span class="severity">low</span>
+        <code>approval.final_review</code>
+      </div>
+      <h3>Final content approval</h3>
+      <p>Final approval was recorded by designated reviewer.</p>
+      <ul class="evidence"><li>Copy, offer terms, audience, destinations, and rendering approved.</li></ul>
+    </article>
+    <article class="finding">
+      <div class="finding-top">
+        <span class="badge" style="color:#067647;background:#ecfdf3">Pass</span>
+        <span class="severity">low</span>
+        <code>audience.expected_volume</code>
+      </div>
+      <h3>Expected audience volume</h3>
+      <p>The sendable audience of 100,000 is within the configured range.</p>
+      <dl class="metrics"><div><dt>Actual</dt><dd>100,000</dd></div><div><dt>Expected Max</dt><dd>105,000</dd></div><div><dt>Expected Min</dt><dd>95,000</dd></div></dl>
+    </article>
+    <article class="finding">
+      <div class="finding-top">
+        <span class="badge" style="color:#067647;background:#ecfdf3">Pass</span>
+        <span class="severity">low</span>
+        <code>audience.required_suppressions</code>
+      </div>
+      <h3>Required suppressions</h3>
+      <p>Every configured suppression is present.</p>
+      <ul class="evidence"><li>global-unsubscribes</li><li>known-hard-bounces</li></ul>
+    </article>
+    <article class="finding">
+      <div class="finding-top">
+        <span class="badge" style="color:#067647;background:#ecfdf3">Pass</span>
+        <span class="severity">low</span>
+        <code>deployment.confirmation</code>
+      </div>
+      <h3>Deployment confirmation</h3>
+      <p>The provider reports the campaign state as completed.</p>
+      
+    </article>
+    <article class="finding">
+      <div class="finding-top">
+        <span class="badge" style="color:#067647;background:#ecfdf3">Pass</span>
+        <span class="severity">low</span>
+        <code>deployment.send_volume</code>
+      </div>
+      <h3>Deployment volume</h3>
+      <p>Sent volume is within the configured variance threshold (-500).</p>
+      <dl class="metrics"><div><dt>Actual</dt><dd>99,500</dd></div><div><dt>Difference</dt><dd>-500</dd></div><div><dt>Expected</dt><dd>100,000</dd></div><div><dt>Variance Percent</dt><dd>0.5</dd></div></dl>
+    </article>
+    <article class="finding">
+      <div class="finding-top">
+        <span class="badge" style="color:#067647;background:#ecfdf3">Pass</span>
+        <span class="severity">info</span>
+        <code>post_deployment.metrics_available</code>
+      </div>
+      <h3>Post-deployment metrics</h3>
+      <p>Recorded 5 normalized campaign metric(s).</p>
+      <dl class="metrics"><div><dt>Delivered</dt><dd>98,920</dd></div><div><dt>Hard Bounces</dt><dd>80</dd></div><div><dt>Sent</dt><dd>99,500</dd></div><div><dt>Unique Clicks</dt><dd>7,400</dd></div><div><dt>Unsubscribes</dt><dd>120</dd></div></dl>
+    </article>
+  <footer>Lifecycle observations are append-only. Current state and verdict are derived from the latest observation for each stage.</footer>
+</main></body></html>

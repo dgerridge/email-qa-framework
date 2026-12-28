@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/email-qa/schemas/finding.schema.json",
+  "title": "QA finding",
+  "type": "object",
+  "required": ["rule_id", "status", "severity", "title", "detail"],
+  "properties": {
+    "finding_id": {"type": "string"},
+    "rule_id": {"type": "string", "minLength": 1},
+    "rule_version": {"type": "string"},
+    "stage": {"enum": ["preflight", "approval", "audience", "deployment", "post_deployment"]},
+    "status": {"enum": ["pass", "fail", "warning", "human_review", "not_applicable", "unavailable"]},
+    "severity": {"enum": ["critical", "high", "medium", "low", "info"]},
+    "title": {"type": "string"},
+    "detail": {"type": "string"},
+    "recommendation": {"type": "string"},
+    "evidence": {"type": "array"},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "source": {"type": "string"},
+    "metrics": {"type": "object"}
+  },
+  "additionalProperties": true
+}

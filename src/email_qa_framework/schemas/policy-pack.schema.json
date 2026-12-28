@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/email-qa/schemas/policy-pack.schema.json",
+  "title": "Email QA policy pack",
+  "type": "object",
+  "required": ["organization", "policy_version"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "0.2"},
+    "organization": {"type": "string", "minLength": 1},
+    "policy_version": {"type": "string", "minLength": 1},
+    "audience": {
+      "type": "object",
+      "properties": {
+        "expected_min": {"type": "integer", "minimum": 0},
+        "expected_max": {"type": "integer", "minimum": 0},
+        "required_suppressions": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "deployment": {
+      "type": "object",
+      "properties": {
+        "volume_warning_percent": {"type": "number", "minimum": 0},
+        "volume_critical_percent": {"type": "number", "minimum": 0},
+        "minimum_variance": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

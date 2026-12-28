@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/email-qa/schemas/approval-snapshot.schema.json",
+  "title": "Human approval snapshot",
+  "type": "object",
+  "required": ["schema_version", "campaign_id", "observed_at", "source", "decision", "reviewer_role"],
+  "properties": {
+    "schema_version": {"const": "0.2"},
+    "campaign_id": {"type": ["string", "integer"]},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "source": {"type": "string"},
+    "decision": {"enum": ["approved", "rejected"]},
+    "reviewer_role": {"type": "string", "minLength": 1},
+    "note": {"type": "string"},
+    "metadata": {"type": "object"}
+  },
+  "additionalProperties": true
+}

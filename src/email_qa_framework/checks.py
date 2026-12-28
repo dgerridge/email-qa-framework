@@ -5,9 +5,23 @@ from html.parser import HTMLParser
 from urllib.parse import parse_qs, urlparse
 
 
-def finding(rule_id, status, severity, title, detail, recommendation=None, evidence=None):
+def finding(
+    rule_id,
+    status,
+    severity,
+    title,
+    detail,
+    recommendation=None,
+    evidence=None,
+    *,
+    stage="preflight",
+    rule_version="1.0",
+    metrics=None,
+):
     result = {
         "rule_id": rule_id,
+        "rule_version": rule_version,
+        "stage": stage,
         "status": status,
         "severity": severity,
         "title": title,
@@ -17,6 +31,8 @@ def finding(rule_id, status, severity, title, detail, recommendation=None, evide
         result["recommendation"] = recommendation
     if evidence:
         result["evidence"] = evidence
+    if metrics:
+        result["metrics"] = metrics
     return result
 
 

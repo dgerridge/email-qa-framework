@@ -1,0 +1,59 @@
+{
+  "approval": {
+    "schema_version": "0.2",
+    "campaign_id": "DEMO-1043",
+    "observed_at": "2026-12-27T12:30:00+00:00",
+    "source": "synthetic-lifecycle",
+    "decision": "approved",
+    "reviewer_role": "designated reviewer",
+    "note": "Copy, offer terms, audience, destinations, and rendering approved."
+  },
+  "audience": {
+    "schema_version": "0.2",
+    "campaign_id": "DEMO-1043",
+    "observed_at": "2026-12-27T13:00:00+00:00",
+    "source": "synthetic-lifecycle",
+    "inclusion_count": 103400,
+    "suppression_count": 2100,
+    "ineligible_count": 800,
+    "deduplicated_count": 500,
+    "sendable_count": 100000,
+    "inclusions": [
+      {"id": "active-members", "name": "Active members", "count": 103400}
+    ],
+    "suppressions": [
+      {"id": "global-unsubscribes", "name": "Global unsubscribes", "count": 1500},
+      {"id": "known-hard-bounces", "name": "Known hard bounces", "count": 600}
+    ]
+  },
+  "deployment": {
+    "schema_version": "0.2",
+    "campaign_id": "DEMO-1043",
+    "observed_at": "2026-12-27T15:20:00+00:00",
+    "source": "synthetic-lifecycle",
+    "state": "completed",
+    "scheduled_at": "2026-12-27T15:00:00+00:00",
+    "started_at": "2026-12-27T15:00:03+00:00",
+    "completed_at": "2026-12-27T15:18:41+00:00",
+    "expected_count": 100000,
+    "sent_count": 99500,
+    "delivered_count": 98920
+  },
+  "post_deployment": {
+    "schema_version": "0.2",
+    "campaign_id": "DEMO-1043",
+    "observed_at": "2026-12-27T19:00:00+00:00",
+    "source": "synthetic-lifecycle",
+    "window": {
+      "start": "2026-12-27T15:00:00+00:00",
+      "end": "2026-12-27T19:00:00+00:00"
+    },
+    "metrics": {
+      "sent": 99500,
+      "delivered": 98920,
+      "hard_bounces": 80,
+      "unique_clicks": 7400,
+      "unsubscribes": 120
+    }
+  }
+}

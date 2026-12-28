@@ -1,0 +1,19 @@
+from __future__ import annotations
+
+from typing import Protocol
+
+from ..models import CampaignReference
+
+
+class CampaignAdapter(Protocol):
+    def capabilities(self) -> set[str]: ...
+
+    def get_campaign(self, reference: CampaignReference) -> dict: ...
+
+    def get_approval(self, reference: CampaignReference) -> dict: ...
+
+    def get_audience(self, reference: CampaignReference) -> dict: ...
+
+    def get_deployment(self, reference: CampaignReference) -> dict: ...
+
+    def get_metrics(self, reference: CampaignReference) -> dict: ...

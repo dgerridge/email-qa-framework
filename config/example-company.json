@@ -1,4 +1,5 @@
 {
+  "schema_version": "0.2",
   "organization": "Example Company",
   "policy_version": "2026.08",
   "subject_warning_length": 60,
@@ -17,5 +18,15 @@
     "insert copy",
     "example promo code"
   ],
-  "approved_from_domains": ["email.example.test"]
+  "approved_from_domains": ["email.example.test"],
+  "audience": {
+    "expected_min": 95000,
+    "expected_max": 105000,
+    "required_suppressions": ["global-unsubscribes", "known-hard-bounces"]
+  },
+  "deployment": {
+    "volume_warning_percent": 10,
+    "volume_critical_percent": 20,
+    "minimum_variance": 1000
+  }
 }

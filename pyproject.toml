@@ -4,19 +4,23 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "email-qa-framework"
-version = "0.1.0"
+version = "0.2.0"
 description = "A client- and platform-neutral reference framework for marketing email QA"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Dave Gerridge" }]
 keywords = ["email", "quality-assurance", "marketing-operations", "crm", "ai"]
+dependencies = ["jsonschema>=4.18,<5"]
 
 [project.scripts]
 email-qa = "email_qa_framework.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+email_qa_framework = ["schemas/*.json"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
