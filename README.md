@@ -1,9 +1,10 @@
 # Email QA Framework
 
+[![Tests](https://github.com/dgerridge/email-qa-framework/actions/workflows/tests.yml/badge.svg)](https://github.com/dgerridge/email-qa-framework/actions/workflows/tests.yml)
+
 An open, configurable reference framework for marketing email quality assurance across the campaign lifecycle.
 
-It combines deterministic checks, optional AI-assisted review, and human approval checkpoints in one portable workflow. The framework is intentionally independent of any particular company, email service provider (ESP), collaboration tool, or model vendor.
-
+It combines deterministic checks, optional AI-assisted review, and human approval checkpoints in one portable workflow.
 > **Portfolio status:** This repository is a working reference implementation built with synthetic campaign data. It demonstrates the product architecture and report experience; it is not a production sending system.
 
 ## What it demonstrates
@@ -23,10 +24,11 @@ It combines deterministic checks, optional AI-assisted review, and human approva
 
 *Example report generated from synthetic campaign data. [Open the interactive HTML report →](https://dgerridge.github.io/email-qa-framework/examples/reports/launch-blocked.html)*
 
-The repository includes two synthetic examples:
+The repository includes two pre-send QA examples and one campaign lifecycle (audience validation and post-deployment checks) example:
 
 - [Launch-blocked report](https://dgerridge.github.io/email-qa-framework/examples/reports/launch-blocked.html): missing tracking, placeholder copy, and other actionable findings
 - [Ready-for-review report](https://dgerridge.github.io/email-qa-framework/examples/reports/ready-for-review.html): deterministic checks pass, with final editorial confirmation still required
+- [Normal lifecycle report](examples/reports/lifecycle-normal.html): approval, audience, deployment, and post-deployment observations with normalized campaign metrics
 
 Generate them again locally:
 
